@@ -467,7 +467,7 @@
         txt.split(String.fromCharCode(10)).forEach(function (line) {
           if (!line) return;
           var o; try { o = JSON.parse(line); } catch (e) { return; }
-          if (o.event !== 'message' || !o.message || o.message.indexOf('GB1|') !== 0) return;
+          if (o.event !== 'message' || !o.message || o.message.indexOf('GB2|') !== 0) return;
           var p; try { p = JSON.parse(o.message.slice(4)); } catch (e) { return; }
           push(o.id, p.n, p.m, o.time);
         });
@@ -499,7 +499,7 @@
       body: JSON.stringify({
         topic: GB_TOPIC,
         title: 'guestbook',
-        message: 'GB1|' + JSON.stringify({ n: nameEl.value.trim().slice(0, 16), m: m.slice(0, 200) })
+        message: 'GB2|' + JSON.stringify({ n: nameEl.value.trim().slice(0, 16), m: m.slice(0, 200) })
       })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);

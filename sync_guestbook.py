@@ -38,7 +38,7 @@ def main():
         except Exception:
             continue
         msg = o.get("message") or ""
-        if o.get("event") != "message" or not msg.startswith("GB1|"):
+        if o.get("event") != "message" or not msg.startswith("GB2|"):
             continue
         try:
             p = json.loads(msg[4:])
