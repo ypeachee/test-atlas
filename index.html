@@ -123,10 +123,26 @@
   .board{margin:64px 0 0;padding-top:36px;border-top:1px solid var(--rule2)}
   .board .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
   .board h2{margin:0;font-size:24px;font-weight:600}
-  .board .write{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--accent);
+  .board .write-old{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--accent);
                 border:1px solid var(--accent);padding:8px 14px;min-height:38px;display:inline-flex;align-items:center}
   .board .write:hover{background:var(--accent-soft)}
   .board .say{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .tag-live{font-family:var(--sans);font-size:12px;color:var(--accent);
+            border:1px solid var(--accent-soft);padding:5px 10px}
+  .gb{margin:20px 0 4px;border:1px solid var(--rule2);background:var(--card);padding:14px}
+  .gb-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .gb-row input{flex:1;height:40px;border:1px solid var(--rule2);background:var(--paper);
+                padding:0 12px;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none}
+  .gb-row input:focus,.gb textarea:focus{border-color:var(--accent)}
+  .gb-row button{height:40px;padding:0 18px;border:0;background:var(--accent);color:#08110D;
+                 font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer}
+  .gb-row button:disabled{opacity:.55;cursor:default}
+  .gb textarea{width:100%;border:1px solid var(--rule2);background:var(--paper);padding:10px 12px;
+               font-family:var(--sans);font-size:14.5px;line-height:1.7;color:var(--ink);
+               outline:none;resize:vertical;min-height:84px}
+  .gb-foot{display:flex;justify-content:space-between;gap:12px;margin-top:8px;
+           font-family:var(--sans);font-size:12px;color:var(--ink3)}
+  .gb-foot #gbState{color:var(--accent)}
   .msgs{margin:22px 0 0;display:grid;gap:0}
   .msg{padding:18px 0;border-top:1px solid var(--rule)}
   .msg .meta{display:flex;gap:12px;align-items:baseline;font-family:var(--sans);font-size:12px;color:var(--ink3)}
@@ -241,9 +257,23 @@
   <section class="board" aria-labelledby="board-title">
     <div class="head">
       <h2 id="board-title">留言板</h2>
-      <a class="write" id="writeBtn" href="https://github.com/ypeachee/test-atlas/issues/new?labels=guestbook&title=%E7%95%99%E8%A8%80%EF%BC%9A" target="_blank" rel="noopener">写一条 →</a>
+      <span class="tag-live">不用登录 · 直接发</span>
     </div>
-    <p class="say">测完可以在这说一句：哪条准、哪条假、哪个测试把你惹到了。留言通过 GitHub 保存，需要登录一次账号。</p>
+    <p class="say">哪条准、哪条假、哪个测试把你惹到了，都写在这。昵称可以空着。</p>
+
+    <form class="gb" id="gbForm" autocomplete="off">
+      <div class="gb-row">
+        <input id="gbName" type="text" maxlength="16" placeholder="昵称（可不填）" aria-label="昵称">
+        <button type="submit" id="gbSend">发出去</button>
+      </div>
+      <textarea id="gbText" maxlength="200" rows="3" required
+        placeholder="写点什么，最多 200 字" aria-label="留言内容"></textarea>
+      <div class="gb-foot">
+        <span id="gbCount">0 / 200</span>
+        <span id="gbState" role="status"></span>
+      </div>
+    </form>
+
     <div class="msgs" id="msgs" aria-live="polite">
       <p class="none">正在读取留言…</p>
     </div>
@@ -266,8 +296,7 @@
     </div>
     <div>
       <h3>提交一个</h3>
-      <p>给出公开链接、一句话说明、是否需登录/收费即可。
-        <a id="submitBtn" href="https://github.com/ypeachee/test-atlas/issues/new?labels=guestbook&title=%E6%8F%90%E4%BA%A4%E6%B5%8B%E8%AF%95%EF%BC%9A" target="_blank" rel="noopener">开一条 issue →</a></p>
+      <p>在下面留言板写一句就行：链接 + 是否需登录/收费。收录后我会补上四行代价信息。</p>
     </div>
   </footer>
 </div>
@@ -369,6 +398,125 @@
       var key = sub.dataset.sub;
       if (activeSubs.has(key)) activeSubs.delete(key); else activeSubs.add(key);
       renderChips(); render();
+    }
+  });
+
+  q.addEventListener('input', function () { keyword = q.value.trim(); render(); });
+
+  document.getElementById('copyPrompt').addEventListener('click', function () {
+    var text = document.getElementById('promptText').textContent;
+    var hint = document.getElementById('copyHint');
+    var done = function () { hint.textContent = '已复制。去测一个，把截图和这段一起丢给 AI。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { hint.textContent = '复制失败，展开提示词手动选中复制。'; });
+    } else {
+      hint.textContent = '这个浏览器不支持自动复制，展开后手动选中。';
+    }
+  });
+
+  document.getElementById('openChat').addEventListener('click', function () {
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+  });
+
+  // ── 留言板：ntfy 中转，访客无需任何账号 ──
+  var GB_TOPIC = '""" + TOPIC + """';
+  var GB_API = 'https://ntfy.sh/';
+  var msgs = document.getElementById('msgs');
+  var form = document.getElementById('gbForm');
+  var nameEl = document.getElementById('gbName');
+  var textEl = document.getElementById('gbText');
+  var sendBtn = document.getElementById('gbSend');
+  var stateEl = document.getElementById('gbState');
+  var countEl = document.getElementById('gbCount');
+
+  textEl.addEventListener('input', function () {
+    countEl.textContent = textEl.value.length + ' / 200';
+  });
+
+  function safe(s) { return esc(s); }
+
+  function paint(items) {
+    if (!items.length) { msgs.innerHTML = '<p class="none">还没有留言。你可以做第一个。</p>'; return; }
+    msgs.innerHTML = items.slice().reverse().map(function (x) {
+      var d = new Date(x.t * 1000);
+      var when = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' +
+                 String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      return '<article class="msg">' +
+        '<div class="meta"><b>' + safe(x.n || '匿名') + '</b><span>' + when + '</span></div>' +
+        '<p>' + safe(x.m) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  function collect() {
+    var out = [];
+    var push = function (id, n, m, t) {
+      if (!id || !m) return;
+      out.push({ id: id, n: String(n || '匿名').slice(0, 16), m: String(m).slice(0, 220), t: Number(t) || 0 });
+    };
+    var archive = fetch('guestbook.json?t=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; })
+      .then(function (arr) {
+        (Array.isArray(arr) ? arr : []).forEach(function (x) { push(x.id, x.n, x.m, x.t); });
+      });
+    var live = fetch(GB_API + GB_TOPIC + '/json?poll=1&since=all')
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .catch(function () { return ''; })
+      .then(function (txt) {
+        txt.split('\n').forEach(function (line) {
+          if (!line) return;
+          var o; try { o = JSON.parse(line); } catch (e) { return; }
+          if (o.event !== 'message' || !o.message || o.message.indexOf('GB1|') !== 0) return;
+          var p; try { p = JSON.parse(o.message.slice(4)); } catch (e) { return; }
+          push(o.id, p.n, p.m, o.time);
+        });
+      });
+    return Promise.all([archive, live]).then(function () {
+      var seen = {}, list = [];
+      out.sort(function (a, b) { return a.t - b.t; }).forEach(function (x) {
+        if (seen[x.id]) return; seen[x.id] = 1; list.push(x);
+      });
+      return list.slice(-60);
+    });
+  }
+
+  function loadBoard() {
+    return collect().then(paint).catch(function () {
+      msgs.innerHTML = '<p class="err">留言没读出来。刷新一次试试。</p>';
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = textEl.value.trim();
+    if (m.length < 1) { stateEl.textContent = '写一句话再发。'; return; }
+    sendBtn.disabled = true;
+    stateEl.textContent = '发送中…';
+    fetch(GB_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        topic: GB_TOPIC,
+        title: 'guestbook',
+        message: 'GB1|' + JSON.stringify({ n: nameEl.value.trim().slice(0, 16), m: m.slice(0, 200) })
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      stateEl.textContent = '已发出，正在刷新…';
+      textEl.value = ''; countEl.textContent = '0 / 200';
+      return new Promise(function (res) { setTimeout(res, 1200); });
+    }).then(loadBoard).then(function () {
+      stateEl.textContent = '发出去了。';
+      setTimeout(function () { stateEl.textContent = ''; }, 4000);
+    }).catch(function () {
+      stateEl.textContent = '没发出去，检查网络再试一次。';
+    }).then(function () { sendBtn.disabled = false; });
+  });
+
+  loadBoard();
+
+  renderChips(); render();
     }
   });
 
