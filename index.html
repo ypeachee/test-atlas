@@ -3,232 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>测试地图 · 把散落的人格与心理测试收成一张表</title>
-<meta name="description" content="性格、关系与性向、精神与状态、趣味测试的可检索目录。每条标注语言、用时、是否要登录或付费，并说明它靠不靠谱。">
+<title>测试地图 · 18 个免费的人格与心理测试，先看清代价再点</title>
+<meta name="description" content="人工筛过的人格与心理测试目录：全部免费、全部免登录。每条标注语言、用时与已知局限，并附一套「把结果撕开看」的分析提示词。">
 <style>
   :root{
-    --bg:#F7F5EF; --card:#FFFDF7; --ink:#1B1A17; --ink-2:#5A564C; --ink-3:#8C8677;
-    --line:#E2DCCB; --line-strong:#C9C1AB; --accent:#1F6B5A; --accent-soft:#E4EFE9;
-    --shadow:0 1px 2px rgba(27,26,23,.05), 0 8px 24px -18px rgba(27,26,23,.35);
+    --paper:#F5F3EC; --card:#FCFAF3; --ink:#171512; --ink2:#57524A; --ink3:#8B8578;
+    --rule:#DFD9C8; --rule2:#C8C0AB; --accent:#1F6B5A; --accent-soft:#E4EEE8;
+    --dark:#16150F; --dark-ink:#EFEADC; --dark-ink2:#A9A392; --dark-rule:#2E2B22;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",ui-serif,Georgia,serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",Consolas,monospace;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14140F; --card:#1C1B16; --ink:#EEEAE0; --ink-2:#A9A392; --ink-3:#7C7768;
-           --line:#2C2A22; --line-strong:#3E3A2E; --accent:#7BC0A8; --accent-soft:#1E2A25;
-           --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -20px #000; }
+    :root{ --paper:#131310; --card:#1B1A15; --ink:#EDE8DC; --ink2:#A8A292; --ink3:#7A7466;
+           --rule:#2A2820; --rule2:#3C382C; --accent:#7CBFa8; --accent-soft:#1D2824;
+           --dark:#0C0C09; --dark-ink:#EDE8DC; --dark-ink2:#9C9585; --dark-rule:#2A2721; }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:"Noto Serif SC","Songti SC",ui-serif,Georgia,"Microsoft YaHei",serif;
-       -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
-  header{display:flex;flex-direction:column;gap:18px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:ui-sans-serif,system-ui,-apple-system,"Microsoft YaHei",sans-serif;
-           font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-  h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.01em;font-weight:600}
-  .lede{margin:0;max-width:62ch;color:var(--ink-2);font-size:16px;line-height:1.75}
-  .lede b{color:var(--ink);font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+       -webkit-font-smoothing:antialiased;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 120px}
 
-  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 8px}
-  .search{flex:1 1 260px;display:flex;align-items:center;gap:10px;
-          background:var(--card);border:1px solid var(--line-strong);border-radius:10px;padding:0 14px;height:46px}
-  .search input{flex:1;border:0;background:transparent;color:var(--ink);font-size:15px;outline:none;
-                font-family:inherit}
-  .search input::placeholder{color:var(--ink-3)}
-  .count{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;color:var(--ink-3);white-space:nowrap}
+  /* ── 页眉 ── */
+  .top{display:flex;justify-content:space-between;align-items:baseline;
+       padding:22px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--ink3);letter-spacing:.04em}
+  .top b{color:var(--ink);font-weight:600;letter-spacing:.1em}
 
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
-  .chip{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:1;
-        min-height:38px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;
-        background:transparent;color:var(--ink-2);cursor:pointer;transition:.15s}
-  .chip:hover{color:var(--ink);border-color:var(--ink-3)}
+  /* ── Hero ── */
+  .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:end;
+        padding:56px 0 44px;border-bottom:1px solid var(--rule)}
+  .hero h1{margin:0;font-size:clamp(38px,6.2vw,68px);line-height:1.08;letter-spacing:-.02em;font-weight:600}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lede{margin:22px 0 0;max-width:34em;font-size:16.5px;line-height:1.85;color:var(--ink2)}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);
+         border:1px solid var(--rule)}
+  .facts div{background:var(--card);padding:16px 18px}
+  .facts dt{font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;color:var(--ink3);margin:0 0 6px}
+  .facts dd{margin:0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .facts dd small{font-size:12px;font-weight:400;color:var(--ink3);margin-left:4px;font-family:var(--sans)}
+
+  /* ── 控制条 ── */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:22px 0 6px}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
+          background:var(--card);border:1px solid var(--rule2)}
+  .search span{font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--ink3)}
+  .search input{flex:1;border:0;background:none;color:var(--ink);font-family:var(--sans);
+                font-size:15px;outline:none}
+  .search input::placeholder{color:var(--ink3)}
+  .tally{font-family:var(--sans);font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;padding:8px 0 30px}
+  .chip{font-family:var(--sans);font-size:13px;min-height:36px;padding:0 13px;cursor:pointer;
+        border:1px solid var(--rule2);background:none;color:var(--ink2);transition:.14s}
+  .chip:hover{color:var(--ink);border-color:var(--ink3)}
   .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;
-        display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);position:relative}
-  .card.own{border-color:var(--accent)}
-  .card.own::after{content:"自研";position:absolute;top:-9px;right:14px;background:var(--accent);color:#fff;
-        font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
-  .card h2{margin:0;font-size:19px;font-weight:600;line-height:1.35}
-  .card h2 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
-  .card h2 a:hover{border-bottom-color:var(--accent);color:var(--accent)}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px}
-  .meta span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--ink-2)}
-  .meta span.paid{color:#8A5A16;border-color:#E4D3B4;background:#FBF2E2}
-  @media (prefers-color-scheme: dark){ .meta span.paid{color:#E0BC7A;border-color:#4A3E28;background:#2A2318} }
-  .note{margin:0;color:var(--ink-2);font-size:14px;line-height:1.7}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-  .tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px;color:var(--ink-3)}
-  .tag::before{content:"#";opacity:.6}
-  .empty{padding:48px 0;text-align:center;color:var(--ink-3)}
-  .submit-card{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:22px;
-    border:1px dashed var(--line-strong);border-radius:14px;text-decoration:none;color:var(--ink);
-    font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px}
-  .submit-card span{color:var(--ink-3);font-size:13px}
-  .submit-card:hover{border-color:var(--accent);color:var(--accent)}
-  .chips-sub{margin-top:-12px}
-  .meta span.free{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-  .meta span.domain{color:var(--ink-3)}
-  .card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-  .checked{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;color:var(--ink-3)}
-  .cta{align-self:flex-start;font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;
-       color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
-  .cta:hover{border-bottom-color:var(--accent)}
+  /* ── 索引列表 ── */
+  .list{border-top:1px solid var(--rule2)}
+  .row{display:grid;grid-template-columns:52px 1fr;gap:0 18px;padding:24px 4px;
+       border-bottom:1px solid var(--rule);transition:background .14s}
+  .row:hover{background:var(--card)}
+  .row .no{font-family:var(--mono);font-size:12px;color:var(--ink3);padding-top:6px;
+           font-variant-numeric:tabular-nums}
+  .row h2{margin:0;font-size:21px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+  .row h2 a{text-decoration:none;border-bottom:1px solid transparent}
+  .row h2 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .own-tag{display:inline-block;margin-left:8px;padding:2px 7px;background:var(--accent);
+           color:#fff;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;
+           vertical-align:2px;border-radius:2px}
+  .spec{display:flex;flex-wrap:wrap;gap:0;margin:10px 0 0;font-family:var(--sans);font-size:12.5px;
+        color:var(--ink2)}
+  .spec span{padding:0 10px;border-right:1px solid var(--rule)}
+  .spec span:first-child{padding-left:0}
+  .spec span:last-child{border-right:0}
+  .spec .free{color:var(--accent);font-weight:600}
+  .note{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink2);max-width:66ch}
+  .tail{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;
+        font-family:var(--sans);font-size:12px;color:var(--ink3)}
+  .tail .go{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);
+            padding-bottom:1px}
+  .tail .go:hover{border-bottom-color:var(--accent)}
+  .empty{padding:56px 0;text-align:center;color:var(--ink3);font-family:var(--sans);font-size:14px}
 
-  .foot{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);
-        display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .foot h3{margin:0 0 8px;font-size:15px;font-weight:600}
-  .foot p,.foot li{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
-  .foot ul{margin:0;padding-left:18px}
+  /* ── 深读区 ── */
+  .deep{margin:72px 0 0;background:var(--dark);color:var(--dark-ink);padding:44px 40px 40px;
+        border-radius:2px}
+  .deep h2{margin:0;font-size:clamp(24px,3.2vw,32px);line-height:1.3;letter-spacing:-.01em}
+  .deep p{margin:14px 0 0;max-width:60ch;color:var(--dark-ink2);font-size:15px;line-height:1.85}
+  .deep ol{margin:20px 0 0;padding-left:20px;color:var(--dark-ink2);font-size:14.5px;line-height:1.9}
+  .deep ol b{color:var(--dark-ink)}
+  .promptbox{margin:24px 0 0;border:1px solid var(--dark-rule);background:#100F0B}
+  .promptbox summary{cursor:pointer;padding:14px 16px;font-family:var(--sans);font-size:13px;
+                     letter-spacing:.04em;color:var(--dark-ink);list-style:none}
+  .promptbox summary::-webkit-details-marker{display:none}
+  .promptbox summary::before{content:"＋ ";color:var(--accent)}
+  .promptbox[open] summary::before{content:"－ "}
+  .deep pre{margin:0;padding:0 16px 16px;max-height:340px;overflow:auto;
+            font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#CFC9BA;white-space:pre-wrap}
+  .deep .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+  .deep button{font-family:var(--sans);font-size:13px;min-height:40px;padding:0 16px;cursor:pointer;
+               background:var(--accent);color:#08110D;border:0;font-weight:600}
+  .deep button.ghost{background:none;border:1px solid var(--dark-rule);color:var(--dark-ink)}
+  .deep .hint{font-family:var(--sans);font-size:12px;color:var(--dark-ink2)}
+
+  /* ── 留言板 ── */
+  .board{margin:64px 0 0;padding-top:36px;border-top:1px solid var(--rule2)}
+  .board .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .board h2{margin:0;font-size:24px;font-weight:600}
+  .board .write{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--accent);
+                border:1px solid var(--accent);padding:8px 14px;min-height:38px;display:inline-flex;align-items:center}
+  .board .write:hover{background:var(--accent-soft)}
+  .board .say{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .msgs{margin:22px 0 0;display:grid;gap:0}
+  .msg{padding:18px 0;border-top:1px solid var(--rule)}
+  .msg .meta{display:flex;gap:12px;align-items:baseline;font-family:var(--sans);font-size:12px;color:var(--ink3)}
+  .msg .meta b{color:var(--ink);font-weight:600;font-size:13px}
+  .msg p{margin:6px 0 0;font-size:15px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+  .msgs .none{padding:22px 0;color:var(--ink3);font-size:14px;font-family:var(--sans)}
+  .msgs .err{padding:16px 0;color:var(--ink3);font-size:13.5px;font-family:var(--sans)}
+
+  /* ── 页脚 ── */
+  .foot{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule2);
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+  .foot h3{margin:0 0 8px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;
+           color:var(--ink3);font-weight:600}
+  .foot p,.foot li{font-size:13.5px;line-height:1.85;color:var(--ink2);margin:0}
+  .foot ul{margin:0;padding-left:16px}
   .foot a{color:var(--accent)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding:40px 0 34px}
+    .deep{padding:32px 22px 30px}
+  }
   @media (max-width:560px){
-    .wrap{padding:36px 18px 72px}
-    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 18px 84px}
+    .row{grid-template-columns:36px 1fr;gap:0 12px;padding:20px 0}
+    .row h2{font-size:19px}
+    .facts{grid-template-columns:repeat(2,1fr)}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <p class="eyebrow">Test Atlas · 收录 13 条</p>
-    <h1>测试地图</h1>
-    <p class="lede"><b>人工筛过的人格与心理测试目录</b>，每条先写清语言、用时、收费、要不要登录，再让你决定点不点。
-      点进去才知道要注册、要付费、只有英文——这种事在这里不发生。</p>
+
+  <div class="top">
+    <b>测试地图</b>
+    <span>全部免费 · 全部免登录 · 2026-12-09 复核</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <h1>先看清代价，<br>再决定要不要<em>测自己</em>。</h1>
+      <p class="lede">网上的人格与心理测试散在各处，点进去才知道要注册、要付费、只有英文。
+        这张表把<b>语言、用时、收费、要不要登录</b>写在最前面，把每家的<b>已知毛病</b>写在后面——
+        你要的是认清自己，不是被漂亮话哄一遍。</p>
+    </div>
+    <dl class="facts">
+      <div><dt>收录</dt><dd id="factCount">18<small>条</small></dd></div>
+      <div><dt>全部免费</dt><dd>100<small>%</small></dd></div>
+      <div><dt>需要登录</dt><dd>0<small>个</small></dd></div>
+      <div><dt>最长用时</dt><dd>30<small>分钟</small></dd></div>
+    </dl>
   </header>
 
   <div class="controls">
     <label class="search">
-      <span class="count" aria-hidden="true">搜</span>
-      <input id="q" type="search" placeholder="搜名称、用途或标签，例如：性向 / 大五 / 中文" aria-label="搜索测试">
+      <span>搜</span>
+      <input id="q" type="search" placeholder="名称、用途、标签，例如：精神需求 / 大五 / 社交" aria-label="搜索测试">
     </label>
-    <span class="count" id="count">13 条</span>
+    <span class="tally" id="tally">18 条</span>
   </div>
+  <div class="filters" id="chips" role="group" aria-label="按类别筛选"></div>
 
-  <div class="chips" id="chips" role="group" aria-label="按类别筛选"></div>
-  <div class="chips chips-sub" id="chips-sub" role="group" aria-label="按条件筛选"></div>
+  <main class="list" id="list" aria-live="polite"></main>
 
-  <main id="grid" class="grid" aria-live="polite"></main>
-  <a class="submit-card" href="https://github.com/ypeachee/test-atlas/issues/new?title=%E6%8F%90%E4%BA%A4%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95&body=%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E4%B8%80%E5%8F%A5%E8%AF%9D%E8%AF%B4%E6%98%8E%EF%BC%9A%0A%E9%9C%80%E4%B8%8D%E9%9C%80%E8%A6%81%E7%99%BB%E5%BD%95%EF%BC%9A%0A%E6%94%B6%E4%B8%8D%E6%94%B6%E8%B4%B9%EF%BC%9A" target="_blank" rel="noopener">
-    收录你的测试 → <span>给出链接、一句话说明、是否登录/收费即可</span>
-  </a>
+  <section class="deep" aria-labelledby="deep-title">
+    <h2 id="deep-title">测完之后：把结果撕开看</h2>
+    <p>人格测试最大的问题不是不准，是<b style="color:var(--dark-ink)">它把你的缺点写成了魅力</b>。
+      所以拿到截图之后，别停在那里——把它丢给 AI，用下面这套提示词做第二次分析，看的是「别人眼里的你」和「你可能怎么伤到别人」。</p>
+    <ol>
+      <li><b>人格本质</b>：表面与内在的差别，真正渴望什么、怕什么，哪里自相矛盾。</li>
+      <li><b>正面人格</b>：哪些优点是真的，为什么别人会喜欢你。</li>
+      <li><b>负面人格</b>：被美化掉的缺陷——自私、双标、控制、冷漠、逃避。</li>
+      <li><b>推演视角</b>：如果把特征往坏处推，会变成哪种「渣」？怎么伤伴侣、怎么给自己找借口。</li>
+      <li><b>亲密关系</b>：暧昧、热恋、稳定、矛盾、分手五段各会怎么表现。</li>
+      <li><b>深层机制</b>：需求、防御、依恋倾向，以及最可能的自我欺骗。</li>
+      <li><b>综合评价</b>：一句大白话、一句最毒辣的话、伴侣视角的体感。</li>
+    </ol>
+    <details class="promptbox">
+      <summary>展开完整提示词（可直接复制）</summary>
+      <pre id="promptText">你是一名擅长人格心理学、亲密关系和情感行为分析的专家，拥有极强的洞察力与批判性思维。
 
-  <section class="foot">
+请仔细阅读我提供的人格测试或情感测试结果图片，撕掉其中浪漫化、文艺化、美化人格的包装，用直白、犀利、通俗的语言，全面拆解这个人的性格与情感模式。
+
+一、分析维度
+1. 人格本质：这个人到底是什么样的人，表面与内在有什么区别，真正渴望什么、害怕什么，存在哪些自相矛盾的地方。
+2. 正面人格：真正值得肯定的优点、人格魅力，以及为什么别人会喜欢上这个人。
+3. 负面人格：揭露容易被美化或本人意识不到的性格缺陷，分析是否存在自私、虚伪、双标、控制欲、情感冷漠、逃避责任等倾向，以及哪些优点在极端情况下反而会伤害别人。
+4. 渣男／渣女视角：将人格特征往负面方向推演——如果这个人是渣男或渣女，会属于什么类型？可能如何伤害伴侣？是否存在忽冷忽热、冷暴力、情感双标、责任逃避等风险？又可能如何为自己的错误寻找借口？
+5. 亲密关系：分别分析暧昧期、热恋期、稳定期、矛盾期和分手时的潜在表现，包括如何爱上一个人、表达爱意、处理矛盾、回应伴侣需求，以及长期相处会是什么体验。
+6. 深层心理机制：揭示人格背后的心理需求、防御机制、情感矛盾和依恋倾向，指出最可能存在的认知盲区与自我欺骗。
+7. 综合评价：用一句大白话概括这个人；用一句最毒辣的话评价这个人；从伴侣视角评价与这个人谈恋爱的感受；指出最值得珍惜和最需要改变的地方。
+
+二、表达要求
+· 简单、精炼、犀利、一针见血，让普通人也能看懂。
+· 不讨好测试者，不强行情绪安慰，不说空洞鸡汤。
+· 不机械复述测试结果，要揭示文字背后的真实行为与潜在影响。
+· 可以毒辣、讽刺、批判，但必须有依据，不强行编造缺点。
+· 区分明确特征、合理推测和极端负面表现，不把娱乐测试当作临床诊断或道德判决。
+· 优先分析最突出的人格特征，避免重复和凑字数。
+
+我要的不是一份好听的人格介绍，而是一份撕掉滤镜的人格解剖报告，让我看清自己、看清自己在别人眼中的样子，以及自己可能如何伤害别人。直接开始分析，无需冗长开场。</pre>
+    </details>
+    <div class="act">
+      <button type="button" id="copyPrompt">复制提示词</button>
+      <button type="button" class="ghost" id="openChat">打开 ChatGPT</button>
+      <span class="hint" id="copyHint">做法：截图你的测试结果 → 粘进对话 → 粘贴这段提示词</span>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="head">
+      <h2 id="board-title">留言板</h2>
+      <a class="write" id="writeBtn" href="https://github.com/ypeachee/test-atlas/issues/new?labels=guestbook&title=%E7%95%99%E8%A8%80%EF%BC%9A" target="_blank" rel="noopener">写一条 →</a>
+    </div>
+    <p class="say">测完可以在这说一句：哪条准、哪条假、哪个测试把你惹到了。留言通过 GitHub 保存，需要登录一次账号。</p>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <p class="none">正在读取留言…</p>
+    </div>
+  </section>
+
+  <footer class="foot">
     <div>
       <h3>收录原则</h3>
       <ul>
-        <li>只收能公开打开、能复核的入口</li>
-        <li>每条标注语言、用时、登录与收费，不替它打包票</li>
-        <li>娱乐向和学术向分开写清楚：类型学当语言，量表当尺子</li>
+        <li>只收公开可复核、<b>完全免费且免登录</b>的入口</li>
+        <li>付费报告、注册墙的一律不收（曾经的 16Personalities 详版、Truity 详版、Understand Myself 已剔除）</li>
+        <li>娱乐向与学术向分开写：类型学当语言，量表当尺子</li>
       </ul>
     </div>
     <div>
-      <h3>看不懂那些分数？</h3>
-      <p>先补背景再做题会更少被误导：
+      <h3>看不懂那些分数</h3>
+      <p>先补背景再做题，被误导的概率会低很多：
         <a href="https://github.com/holyshell/Awesome-Psychology-Learning" target="_blank" rel="noopener">Awesome Psychology Learning</a>
-        （CC-BY-SA）里有心理学史、研究方法、人格与认知分支的入门书单与公开课。</p>
+        （CC-BY-SA-4.0）收录了心理学史、研究方法、人格与认知分支的入门书单与公开课。</p>
     </div>
     <div>
       <h3>提交一个</h3>
-      <p>想收录自己的测试：给出公开链接、一句话说明、是否需登录/收费即可。自研的会单独标出来。</p>
+      <p>给出公开链接、一句话说明、是否需登录/收费即可。
+        <a id="submitBtn" href="https://github.com/ypeachee/test-atlas/issues/new?labels=guestbook&title=%E6%8F%90%E4%BA%A4%E6%B5%8B%E8%AF%95%EF%BC%9A" target="_blank" rel="noopener">开一条 issue →</a></p>
     </div>
-  </section>
+  </footer>
 </div>
 
 <script src="data.js"></script>
 <script>
 (function () {
-  const data = window.TEST_DATA || [];
-  const grid = document.getElementById('grid');
-  const chipsBox = document.getElementById('chips');
-  const q = document.getElementById('q');
-  const countEl = document.getElementById('count');
+  var data = window.TEST_DATA || [];
+  var list = document.getElementById('list');
+  var chips = document.getElementById('chips');
+  var q = document.getElementById('q');
+  var tally = document.getElementById('tally');
+  var factCount = document.getElementById('factCount');
+  var activeCat = '全部';
+  var keyword = '';
+  var activeSubs = new Set();
 
-  const cats = ['全部', ...Array.from(new Set(data.map((d) => d.cat)))];
-  const subs = [
+  var SUBS = [
     { key: 'lang:中文', label: '有中文' },
-    { key: 'lang:英文', label: '英文' },
-    { key: 'free', label: '完全免费' },
-    { key: 'login:不需要', label: '免登录' }
+    { key: 'time:short', label: '15 分钟内' },
+    { key: 'cat:单一测试', label: '单个测试（非合集）' }
   ];
-  let activeCat = '全部';
-  let keyword = '';
-  const activeSubs = new Set();
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  factCount.innerHTML = data.length + '<small>条</small>';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function minutes(t) {
+    var m = String(t).match(/(\d+)\s*(?:–|-)?\s*(\d+)?\s*分钟/);
+    if (!m) return 30;
+    return Number(m[2] || m[1]);
+  }
+
+  var cats = ['全部'].concat(data.map(function (d) { return d.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
 
   function renderChips() {
-    chipsBox.innerHTML = cats.map((c) =>
-      `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === activeCat}">${esc(c)}</button>`
-    ).join('');
+    chips.innerHTML = cats.map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + '</button>';
+    }).concat(SUBS.map(function (s) {
+      return '<button class="chip" type="button" data-sub="' + esc(s.key) + '" aria-pressed="' + activeSubs.has(s.key) + '">' + esc(s.label) + '</button>';
+    })).join('');
   }
 
   function match(d) {
     if (activeCat !== '全部' && d.cat !== activeCat) return false;
-    for (const key of activeSubs) {
-      if (key === 'free' && !(d.price.indexOf('免费') === 0 && d.price.indexOf('付费') === -1)) return false;
-      if (key === 'login:不需要' && d.login !== '不需要') return false;
-      if (key === 'lang:中文' && d.lang.indexOf('中文') === -1) return false;
-      if (key === 'lang:英文' && d.lang.indexOf('英文') === -1) return false;
-    }
+    var ok = true;
+    activeSubs.forEach(function (key) {
+      if (key === 'lang:中文' && d.lang.indexOf('中文') === -1) ok = false;
+      if (key === 'time:short' && minutes(d.time) > 15) ok = false;
+      if (key === 'cat:单一测试' && d.cat === '合集') ok = false;
+    });
+    if (!ok) return false;
     if (!keyword) return true;
-    const hay = [d.name, d.note, d.cat, d.lang, d.price, d.tags.join(' ')].join(' ').toLowerCase();
+    var hay = [d.name, d.note, d.cat, d.lang, d.price, d.tags.join(' ')].join(' ').toLowerCase();
     return hay.indexOf(keyword.toLowerCase()) >= 0;
   }
 
-  function card(d) {
-    const free = d.price.indexOf('免费') === 0 && d.price.indexOf('付费') === -1;
-    const login = d.login === '需要' ? '需登录' : '免登录';
-    const flags = [
-      `<span>${esc(d.lang)}</span>`,
-      `<span>${esc(d.time)}</span>`,
-      `<span class="${free ? 'free' : 'paid'}">${esc(d.price)}</span>`,
-      `<span class="${d.login === '需要' ? 'paid' : ''}">${login}</span>`
-    ].join('');
-    return `<article class="card${d.tags.includes('自研') ? ' own' : ''}">
-      <h2><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.name)}</a></h2>
-      <div class="meta">${flags}<span class="domain">${esc(d.domain)}</span></div>
-      <p class="note">${esc(d.note)}</p>
-      <div class="card-foot">
-        <div class="tags">${d.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-        <span class="checked">${esc(d.checked)} 复核 · ${esc(d.access)}</span>
-      </div>
-      <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener">打开测试 →</a>
-    </article>`;
+  function row(d, i) {
+    var own = d.tags.indexOf('自研') >= 0;
+    return '<article class="row">' +
+      '<div class="no">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div>' +
+        '<h2><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.name) + '</a>' +
+          (own ? '<span class="own-tag">自研</span>' : '') + '</h2>' +
+        '<div class="spec">' +
+          '<span>' + esc(d.cat) + '</span>' +
+          '<span>' + esc(d.lang) + '</span>' +
+          '<span>' + esc(d.time) + '</span>' +
+          '<span class="free">免费</span>' +
+          '<span>免登录</span>' +
+          '<span>' + esc(d.domain) + '</span>' +
+        '</div>' +
+        '<p class="note">' + esc(d.note) + '</p>' +
+        '<div class="tail">' +
+          '<a class="go" href="' + esc(d.url) + '" target="_blank" rel="noopener">打开测试 →</a>' +
+          '<span>' + esc(d.checked) + ' 复核 · ' + esc(d.access) + '</span>' +
+          d.tags.map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('') +
+        '</div>' +
+      '</div>' +
+    '</article>';
   }
 
   function render() {
-    const list = data.filter(match);
-    grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">没有匹配的条目，换个词试试。</p>';
-    countEl.textContent = `${list.length} 条`;
+    var rows = data.filter(match);
+    list.innerHTML = rows.length
+      ? rows.map(function (d) { return row(d, data.indexOf(d)); }).join('')
+      : '<p class="empty">没有匹配的条目。换个词，或者把筛选关掉。</p>';
+    tally.textContent = rows.length + ' 条';
   }
 
-  const subBox = document.getElementById('chips-sub');
-  function renderSubs() {
-    subBox.innerHTML = subs.map((s2) =>
-      `<button class="chip" type="button" data-sub="${esc(s2.key)}" aria-pressed="${activeSubs.has(s2.key)}">${esc(s2.label)}</button>`
-    ).join('');
-  }
-  subBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-sub]');
-    if (!btn) return;
-    const key = btn.dataset.sub;
-    if (activeSubs.has(key)) activeSubs.delete(key); else activeSubs.add(key);
-    renderSubs();
-    render();
+  chips.addEventListener('click', function (e) {
+    var cat = e.target.closest('[data-cat]');
+    var sub = e.target.closest('[data-sub]');
+    if (cat) { activeCat = cat.dataset.cat; renderChips(); render(); return; }
+    if (sub) {
+      var key = sub.dataset.sub;
+      if (activeSubs.has(key)) activeSubs.delete(key); else activeSubs.add(key);
+      renderChips(); render();
+    }
   });
 
-  chipsBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-cat]');
-    if (!btn) return;
-    activeCat = btn.dataset.cat;
-    renderChips();
-    render();
+  q.addEventListener('input', function () { keyword = q.value.trim(); render(); });
+
+  document.getElementById('copyPrompt').addEventListener('click', function () {
+    var text = document.getElementById('promptText').textContent;
+    var hint = document.getElementById('copyHint');
+    var done = function () { hint.textContent = '已复制。去测一个，把截图和这段一起丢给 AI。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { hint.textContent = '复制失败，展开提示词手动选中复制。'; });
+    } else {
+      hint.textContent = '这个浏览器不支持自动复制，展开后手动选中。';
+    }
   });
 
-  q.addEventListener('input', () => { keyword = q.value.trim(); render(); });
+  document.getElementById('openChat').addEventListener('click', function () {
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+  });
+
+  // 留言板：读 label=guestbook 的 issue
+  var msgs = document.getElementById('msgs');
+  fetch('https://api.github.com/repos/ypeachee/test-atlas/issues?labels=guestbook&state=open&per_page=20&sort=created&direction=desc')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (items) {
+      if (!items.length) { msgs.innerHTML = '<p class="none">还没有留言。你可以做第一个。</p>'; return; }
+      msgs.innerHTML = items.map(function (it) {
+        var d = new Date(it.created_at);
+        var when = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        return '<article class="msg">' +
+          '<div class="meta"><b>' + esc(it.user.login) + '</b><span>' + when + '</span></div>' +
+          '<p>' + esc((it.body || '').slice(0, 400)) + '</p>' +
+        '</article>';
+      }).join('');
+    })
+    .catch(function () {
+      msgs.innerHTML = '<p class="err">留言暂时读不出来（GitHub 接口限流或网络不通）。点右上「写一条」仍可留言。</p>';
+    });
 
   renderChips();
-  renderSubs();
   render();
 })();
 </script>

@@ -1,19 +1,131 @@
 // 测试地图 · 收录数据
-// 原则：只收能复核的公开入口；标注语言、用时、是否要登录/付费；不替别人打包票。
+// 原则：全部免费、全部免登录；每条标注语言、用时与已知局限，不替它打包票。
 window.TEST_DATA = [
   {
     name: "你的单案例研究",
     url: "https://ypeachee.github.io/ypeachsoul/",
     domain: "ypeachee.github.io",
-    cat: "性格",
+    cat: "自研",
     lang: "中文",
     time: "约 5 分钟",
     price: "免费",
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "本站自研。30 道情境题，给出主原型、竞争解释与 7 天可验证实验；另有塔罗与出生节律两个文化附录。答案全在本地，不上传。",
-    tags: ["自研", "本地计算", "结果可分享", "荣格八维"]
+    note: "本站自研。30 道情境题出主原型、竞争解释与 7 天可验证实验；另附塔罗三牌与出生节律两个文化实验。答案全在本地，不上传。",
+    tags: ["自研", "本地计算", "荣格八维", "结果可分享"]
+  },
+  {
+    name: "精神需求测试",
+    url: "https://www.arealme.com/spiritual-needs-quiz/cn/",
+    domain: "arealme.com",
+    cat: "精神与状态",
+    lang: "中文",
+    time: "60 题 · 约 10 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "十个维度：意义、爱、连接、成长、创造、权力、乐趣、安全感、自由、贡献。适合回答「我到底在追什么」，不适合当人格类型用。",
+    tags: ["十维度", "积极心理学", "占比图谱"]
+  },
+  {
+    name: "多相人格测验",
+    url: "https://www.arealme.com/multiphasic-personality-test/cn/",
+    domain: "arealme.com",
+    cat: "精神与状态",
+    lang: "中文",
+    time: "103 题 · 10–30 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "借 MMPI 的十个临床维度做的一版，额外给「可靠性」分。先看可靠性：低于 70% 的分维度别当真。不是诊断工具。",
+    tags: ["MMPI 启发", "12 维度", "有可靠性分"]
+  },
+  {
+    name: "Top10 性格标签",
+    url: "https://www.arealme.com/top-10-personality-test/cn/",
+    domain: "arealme.com",
+    cat: "性格",
+    lang: "中文",
+    time: "12 道排序题 · 8–15 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "50 个标签里挑出最像你的 10 个，结果好分享。标签是散文不是量表，别拿它跟别人的百分比比高低。",
+    tags: ["标签化", "排序题", "易分享"]
+  },
+  {
+    name: "社交能力测试",
+    url: "https://www.arealme.com/social-skills-test/cn/",
+    domain: "arealme.com",
+    cat: "关系与性向",
+    lang: "中文",
+    time: "42 题 · 约 8 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "六模块雷达：洞察力、沟通、社交自信、情绪管理、社交适应性、社交支持。看低于 50 分的那两块，比看高分有用。",
+    tags: ["六模块", "雷达图", "可评他人"]
+  },
+  {
+    name: "性格魅力测试",
+    url: "https://www.arealme.com/likeable-person-test/cn/",
+    domain: "arealme.com",
+    cat: "关系与性向",
+    lang: "中文",
+    time: "80 题 · 约 12 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "十个「讨人喜欢」维度（同理心、幽默、可靠…）。它只测正面特质，用它找缺点会落空——这正是很多人做完觉得假的原因。",
+    tags: ["十维度", "全正面", "可评他人"]
+  },
+  {
+    name: "16 型人格雷达版",
+    url: "https://www.arealme.com/16-personality-test-radar-version/cn/",
+    domain: "arealme.com",
+    cat: "性格",
+    lang: "中文",
+    time: "约 12 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "四轴给百分比而不是四个字母，能看出「偏得有多狠」。题里有图形与动画题，比纯文字问卷少一点自我表演。",
+    tags: ["MBTI 变体", "四轴百分比", "含图形题"]
+  },
+  {
+    name: "道德阵营测试",
+    url: "https://www.arealme.com/alignment-test/cn/",
+    domain: "arealme.com",
+    cat: "道德与价值",
+    lang: "中文",
+    time: "36 题 · 6 部分 · 约 10 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "用 D&D 九宫格（守序/中立/混乱 × 善/中立/恶）给价值判断定位，分家庭、朋友、社群、政治、金钱、法律六块。适合看「我在哪个议题上双标」。",
+    tags: ["九宫格", "六情境", "看双标"]
+  },
+  {
+    name: "社交焦虑自测",
+    url: "https://www.arealme.com/do-you-have-social-phobia/cn/",
+    domain: "arealme.com",
+    cat: "精神与状态",
+    lang: "中文",
+    time: "约 6 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "情景题，设定在高中实习期。测的是回避倾向，不是诊断；如果已经影响到工作与睡眠，这份结果没有参考价值，该找的是医生。",
+    tags: ["情景题", "回避倾向", "非诊断"]
   },
   {
     name: "TypesHub 性格类型",
@@ -26,7 +138,7 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "类型学取向的中文测试站，结果按类型分组给出描述与关系分析。",
+    note: "类型学取向，结果按类型给出描述与关系分析。类型描述写得比多数中文站细。",
     tags: ["类型学", "关系解读"]
   },
   {
@@ -40,7 +152,7 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "一批轻量趣味测试的合集页，题少、结果偏夸奖向，适合当社交话题。",
+    note: "一批轻量趣味测试的合集，题少、结果偏夸奖向，当社交话题用。",
     tags: ["合集", "轻量", "娱乐"]
   },
   {
@@ -54,8 +166,8 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "性取向自评问卷，结果给连续谱而非二选一。属娱乐性自评，不能当身份判定。",
-    tags: ["性向", "自评", "连续谱"]
+    note: "性取向自评，给连续谱而不是二选一。娱乐性自评，不能当身份判定。",
+    tags: ["性向", "连续谱", "自评"]
   },
   {
     name: "Sexuality Test（中文）",
@@ -68,39 +180,25 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "与上一条同类的性向测试，题目与计分维度略有差异，可对照着做。",
+    note: "同类性向测试，题目与计分维度略有差异，适合与前一条对照着做。",
     tags: ["性向", "对照"]
-  },
-  {
-    name: "16Personalities",
-    url: "https://www.16personalities.com/",
-    domain: "16personalities.com",
-    cat: "性格",
-    lang: "多语含中文",
-    time: "约 12 分钟",
-    price: "测试免费 · 详细报告付费",
-    login: "不需要",
-    checked: "2026-12-09",
-    access: "可访问",
-    note: "最广为人知的 MBTI 变体（加了一个 A/T 维度）。结果页写得通俗，但类型学本身学界争议大，当语言框架用，别当定论。",
-    tags: ["MBTI 变体", "大众向", "付费报告"]
   },
   {
     name: "Open Psychometrics",
     url: "https://openpsychometrics.org/",
     domain: "openpsychometrics.org",
-    cat: "性格",
+    cat: "合集",
     lang: "英文",
     time: "5–20 分钟",
     price: "免费",
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "学术量表集合（大五、暗黑三角、依恋等），多数附原始条目和计分说明，适合想看清题目怎么来的读者。",
-    tags: ["学术量表", "开放数据", "大五"]
+    note: "学术量表集合（大五、暗黑三角、依恋），多数附原始条目与计分说明。想看清「题目怎么来的」，从这里读起。",
+    tags: ["学术量表", "条目公开", "大五"]
   },
   {
-    name: "IPIP-NEO（大五人格）",
+    name: "IPIP-NEO 条目库",
     url: "https://ipip.ori.org/",
     domain: "ipip.ori.org",
     cat: "性格",
@@ -110,22 +208,8 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "国际人格题库项目，公开条目池，任何人都能自建问卷。想理解「大五」到底测什么，从这份条目表读起最实在。",
+    note: "国际人格题库，公开条目池，任何人都能自建问卷。学「大五到底测什么」最实在的一份材料。",
     tags: ["学术", "条目公开", "大五"]
-  },
-  {
-    name: "Truity Big Five",
-    url: "https://www.truity.com/test/big-five-personality-test",
-    domain: "truity.com",
-    cat: "性格",
-    lang: "英文",
-    time: "约 10 分钟",
-    price: "基础免费 · 详版付费",
-    login: "不需要",
-    checked: "2026-12-09",
-    access: "可访问",
-    note: "大五取向的免费入口，结果页维度解释比类型学清楚，适合先建立「五个连续维度」的直觉。",
-    tags: ["大五", "职业向"]
   },
   {
     name: "IDRlabs 测试合集",
@@ -138,7 +222,7 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "上百个短测试的目录站（政治光谱、依恋、情绪智力等），质量参差但选题极广，适合找「想测什么」。",
+    note: "上百个短测试的目录（政治光谱、依恋、情绪智力）。选题极广，质量参差，用来找「想测什么」。",
     tags: ["合集", "选题广", "参差"]
   },
   {
@@ -152,35 +236,21 @@ window.TEST_DATA = [
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "杂志社维护的测试目录，覆盖焦虑、抑郁、依恋、ADHD 等。量表偏筛查性质，不构成诊断。",
+    note: "杂志社维护的测试目录，覆盖焦虑、抑郁、依恋、ADHD。偏筛查性质，不构成诊断。",
     tags: ["筛查", "心理健康", "目录"]
   },
   {
-    name: "Understand Myself（大五详版）",
-    url: "https://www.understandmyself.com/",
-    domain: "understandmyself.com",
-    cat: "性格",
-    lang: "英文",
-    time: "约 20 分钟",
-    price: "付费（约 10 美元）",
-    login: "需要",
-    checked: "2026-12-09",
-    access: "可访问",
-    note: "大五细分到十个侧面，报告写得细，但要付费且需注册。同类免费替代是 Open Psychometrics。",
-    tags: ["大五", "付费", "十侧面"]
-  },
-  {
-    name: "Arealme 趣味测试",
-    url: "https://www.arealme.com/",
+    name: "arealme 全站",
+    url: "https://www.arealme.com/cn/",
     domain: "arealme.com",
-    cat: "趣味",
+    cat: "合集",
     lang: "多语含中文",
-    time: "3–10 分钟",
+    time: "3–30 分钟",
     price: "免费",
     login: "不需要",
     checked: "2026-12-09",
     access: "可访问",
-    note: "老牌趣味测试站，心理、脑力、反应类都有。娱乐向，题目设计参差，看个乐。",
-    tags: ["娱乐", "多语种", "老牌"]
+    note: "上面八条都出自这里。全站免费、无注册，官方自己写着「所有测试均免费，别信收费的精神需求测试」。质量参差，看个乐。",
+    tags: ["合集", "全免费", "多语种"]
   }
 ];
