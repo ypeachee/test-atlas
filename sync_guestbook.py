@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""把 ntfy 中转的留言落盘到 guestbook.json，并推送。由 Hermes 定时任务调用。"""
-import json, subprocess, sys, time, urllib.request
+"""把 ntfy 中转的留言落盘到 guestbook.json（只写文件，git 操作交给 sync_guestbook.sh）。
+
+退出码：0 = 有变化或无需变更；3 = 没有新留言。
+"""
+import json
+import sys
+import time
+import urllib.request
 from pathlib import Path
 
 TOPIC = "atlas-gb-7c675dae1a4b65bc9ff802a5"
+PREFIX = "GB2|"
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "guestbook.json"
 
@@ -24,11 +31,14 @@ def main():
 
     try:
         items = json.loads(ARCHIVE.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            items = []
     except Exception:
         items = []
-    known = {x.get("id") for x in items}
 
+    known = {x.get("id") for x in items if isinstance(x, dict)}
     added = 0
+
     for line in raw.splitlines():
         line = line.strip()
         if not line:
@@ -38,10 +48,10 @@ def main():
         except Exception:
             continue
         msg = o.get("message") or ""
-        if o.get("event") != "message" or not msg.startswith("GB2|"):
+        if o.get("event") != "message" or not msg.startswith(PREFIX):
             continue
         try:
-            p = json.loads(msg[4:])
+            p = json.loads(msg[len(PREFIX):])
         except Exception:
             continue
         mid = o.get("id")
@@ -58,17 +68,10 @@ def main():
 
     if not added:
         print("no new messages")
-        return 0
+        return 3
 
     items.sort(key=lambda x: x.get("t", 0))
     ARCHIVE.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    subprocess.run(["git", "-C", str(ROOT), "add", "guestbook.json"], check=True)
-    subprocess.run([
-        "git", "-C", str(ROOT), "-c", "user.name=atlas-bot",
-        "-c", "user.email=atlas-bot@users.noreply.github.com",
-        "commit", "-q", "-m", f"chore(guestbook): 归档 {added} 条留言",
-    ], check=True)
-    subprocess.run(["git", "-C", str(ROOT), "push", "-q", "origin", "main"], check=True)
     print(f"archived {added}, total {len(items)}")
     return 0
 
