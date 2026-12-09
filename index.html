@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>测试地图 · 18 个免费的人格与心理测试，先看清代价再点</title>
+<title>测试地图 · 20 个免费的人格与心理测试，先看清代价再点</title>
 <meta name="description" content="人工筛过的人格与心理测试目录：全部免费、全部免登录。每条标注语言、用时与已知局限，并附一套「把结果撕开看」的分析提示词。">
 <style>
   :root{
@@ -188,12 +188,12 @@
         你要的是认清自己，不是被漂亮话哄一遍。</p>
     </div>
     <dl class="facts">
-      <div><dt>收录</dt><dd id="factCount">18<small>条</small></dd></div>
+      <div><dt>收录</dt><dd id="factCount">20<small>条</small></dd></div>
       <div><dt>全部免费</dt><dd>100<small>%</small></dd></div>
       <div><dt>需要登录</dt><dd>0<small>个</small></dd></div>
       <div><dt>最长用时</dt><dd>30<small>分钟</small></dd></div>
     </dl>
-    <p class="jump"><a href="#listTop">从第 01 条开始看 ↓</a><span>共 18 条，全部免费免登录</span></p>
+    <p class="jump"><a href="#listTop">从第 01 条开始看 ↓</a><span id="jumpCount">全部免费免登录</span></p>
   </header>
 
   <div class="controls">
@@ -321,6 +321,8 @@
   ];
 
   factCount.innerHTML = data.length + '<small>条</small>';
+  var jc = document.getElementById('jumpCount');
+  if (jc) jc.textContent = '共 ' + data.length + ' 条，全部免费免登录';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {

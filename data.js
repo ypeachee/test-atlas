@@ -16,6 +16,34 @@ window.TEST_DATA = [
     tags: ["自研", "本地计算", "荣格八维", "结果可分享"]
   },
   {
+    name: "十二系情感人设测试（原版）",
+    url: "https://4mexrkuzd1fqu.doubao.link/app/app_17hjyrxb10q",
+    domain: "doubao.link",
+    cat: "关系与性向",
+    lang: "中文",
+    time: "21 题 · 约 4 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "网友自制（抖音/小红书「宿醉羊」），2026 年底刷屏的那一版。十二系是氛围分类不是量表，没有心理学依据；它把依恋上的焦虑与回避，取成了重力、深海、轻浮这些好记的名字——好用的地方是给了你一套说自己的词，危险的地方是它会把「需要」和「做法」混在一起讲。",
+    tags: ["关系向", "12 系", "占比图", "网友自制"]
+  },
+  {
+    name: "十二系情感测试（网页直做版）",
+    url: "https://nana-coco.github.io/kei-test/",
+    domain: "nana-coco.github.io",
+    cat: "关系与性向",
+    lang: "中文",
+    time: "20 题 · 约 3 分钟",
+    price: "免费",
+    login: "不需要",
+    checked: "2026-12-09",
+    access: "可访问",
+    note: "第三方复刻的同款题目，纯前端本地作答、无广告、不用装应用，适合不想跳豆包的人。它和原版不是同一份题，两边结果对不上属正常。",
+    tags: ["关系向", "12 系", "第三方复刻", "本地作答"]
+  },
+  {
     name: "精神需求测试",
     url: "https://www.arealme.com/spiritual-needs-quiz/cn/",
     domain: "arealme.com",
